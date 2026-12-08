@@ -1,0 +1,6 @@
+{
+  "version": "1",
+  "name": "CraftBridge Service Provider Onboarding API",
+  "type": "collection",
+  "ignore": ["node_modules", ".git"]
+}

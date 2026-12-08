@@ -1,0 +1,35 @@
+meta {
+  name: Update Provider Profile
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/providers/me
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{providerToken}}
+}
+
+body:json {
+  {
+    "fullName": "Aarav Joshi",
+    "businessName": "Joshi Electrical Studio",
+    "phone": "+91 98200 55443",
+    "bio": "Certified residential electrician handling breaker panels, EV chargers, and smart lighting.",
+    "serviceCategories": ["electrical", "smart-home"],
+    "skills": ["Panel Upgrades", "EV Charger Setup"],
+    "experienceYears": 6,
+    "location": {
+      "addressLine": "24 MG Road",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "postalCode": "560038",
+      "country": "India",
+      "serviceRadiusKm": 20
+    }
+  }
+}

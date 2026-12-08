@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Environment variables
+.env
+.env.local
+backend/.env
+frontend/.env
+
+# Build outputs
+dist/
+backend/dist/
+frontend/dist/
+
+# Vercel local project link
+.vercel/
+
+# Logs & runtime uploads
+logs/
+*.log
+npm-debug.log*
+backend/uploads/photos/*
+backend/uploads/documents/*
+!backend/uploads/photos/.gitkeep
+!backend/uploads/documents/.gitkeep
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+coverage/

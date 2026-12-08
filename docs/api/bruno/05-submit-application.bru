@@ -1,0 +1,15 @@
+meta {
+  name: Submit Provider Application
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/providers/me/submit
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{providerToken}}
+}

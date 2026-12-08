@@ -1,0 +1,22 @@
+meta {
+  name: Admin Review Provider
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{baseUrl}}/admin/providers/{{providerId}}/review
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "status": "approved",
+    "remarks": "All uploaded credentials verified cleanly."
+  }
+}

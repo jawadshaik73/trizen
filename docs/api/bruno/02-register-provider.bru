@@ -1,0 +1,29 @@
+meta {
+  name: Register Provider
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Aarav Joshi",
+    "email": "aarav.joshi@example.com",
+    "password": "Provider@1234",
+    "phone": "+91 98200 55443"
+  }
+}
+
+script:post-response {
+  if (res.body?.data?.token) {
+    bru.setEnvVar("providerToken", res.body.data.token);
+  }
+  if (res.body?.data?.profile?._id) {
+    bru.setEnvVar("providerId", res.body.data.profile._id);
+  }
+}

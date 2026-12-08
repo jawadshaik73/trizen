@@ -1,0 +1,285 @@
+{
+  "info": {
+    "name": "CraftBridge Service Provider Onboarding API",
+    "_postman_id": "a6f8c390-7d2a-4c60-9b48-341f00c91e01",
+    "description": "Complete REST API collection for CraftBridge Service Provider Onboarding & Admin Verification Portal.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "providerToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "providerId", "value": "" },
+    { "key": "docId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "System & Categories",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health"
+          }
+        },
+        {
+          "name": "List Service Categories",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/categories"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register Provider",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data?.token) pm.collectionVariables.set('providerToken', json.data.token);",
+                  "if (json.data?.profile?._id) pm.collectionVariables.set('providerId', json.data.profile._id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Aarav Joshi\",\n  \"email\": \"aarav.joshi@example.com\",\n  \"password\": \"Provider@1234\",\n  \"phone\": \"+91 98200 55443\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login Provider",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data?.token) pm.collectionVariables.set('providerToken', json.data.token);",
+                  "if (json.data?.profile?._id) pm.collectionVariables.set('providerId', json.data.profile._id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"meera.desai@craftbridge.io\",\n  \"password\": \"Provider@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data?.token) pm.collectionVariables.set('adminToken', json.data.token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@craftbridge.io\",\n  \"password\": \"Admin@12345\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Get Current Session",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{providerToken}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Provider Onboarding",
+      "item": [
+        {
+          "name": "Get My Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{providerToken}}" }],
+            "url": "{{baseUrl}}/providers/me"
+          }
+        },
+        {
+          "name": "Update Profile, Categories, Skills & Location",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{providerToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Aarav Joshi\",\n  \"businessName\": \"Joshi Electrical Studio\",\n  \"phone\": \"+91 98200 55443\",\n  \"bio\": \"Certified residential electrician with 6 years handling breaker panels, EV chargers, and smart lighting.\",\n  \"languages\": [\"English\", \"Hindi\"],\n  \"hourlyRate\": 48,\n  \"serviceCategories\": [\"electrical\", \"smart-home\"],\n  \"skills\": [\"Panel Upgrades\", \"EV Charger Setup\", \"Fault Diagnostics\"],\n  \"experienceYears\": 6,\n  \"workHistory\": [\n    {\n      \"title\": \"Lead Electrician\",\n      \"organization\": \"Metro Volt Solutions\",\n      \"duration\": \"2020 - 2026\",\n      \"summary\": \"Installed 300+ residential smart panels.\"\n    }\n  ],\n  \"location\": {\n    \"addressLine\": \"24 MG Road, Indiranagar\",\n    \"city\": \"Bengaluru\",\n    \"state\": \"Karnataka\",\n    \"postalCode\": \"560038\",\n    \"country\": \"India\",\n    \"serviceRadiusKm\": 20\n  }\n}"
+            },
+            "url": "{{baseUrl}}/providers/me"
+          }
+        },
+        {
+          "name": "Upload Profile Photo",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{providerToken}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "photo", "type": "file", "src": "" }]
+            },
+            "url": "{{baseUrl}}/providers/me/photo"
+          }
+        },
+        {
+          "name": "Upload Verification Document",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{providerToken}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "document", "type": "file", "src": "" },
+                { "key": "docType", "value": "government_id", "type": "text" },
+                { "key": "title", "value": "National Photo ID", "type": "text" }
+              ]
+            },
+            "url": "{{baseUrl}}/providers/me/documents"
+          }
+        },
+        {
+          "name": "Delete Verification Document",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{providerToken}}" }],
+            "url": "{{baseUrl}}/providers/me/documents/{{docId}}"
+          }
+        },
+        {
+          "name": "Submit Application for Verification",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{providerToken}}" }],
+            "url": "{{baseUrl}}/providers/me/submit"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin Verification",
+      "item": [
+        {
+          "name": "Get Dashboard Statistics",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/stats"
+          }
+        },
+        {
+          "name": "List & Filter Providers (Paginated)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/admin/providers?status=all&page=1&limit=10&sortBy=newest",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "providers"],
+              "query": [
+                { "key": "status", "value": "all" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "sortBy", "value": "newest" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Single Provider Dossier",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/providers/{{providerId}}"
+          }
+        },
+        {
+          "name": "Approve Provider Application",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"approved\",\n  \"remarks\": \"All credentials and trade license verified.\"\n}"
+            },
+            "url": "{{baseUrl}}/admin/providers/{{providerId}}/review"
+          }
+        },
+        {
+          "name": "Reject Provider Application with Remarks",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"rejected\",\n  \"remarks\": \"Please upload a clearer, uncropped PDF scan of your Government Photo ID.\"\n}"
+            },
+            "url": "{{baseUrl}}/admin/providers/{{providerId}}/review"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "List My Notifications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{providerToken}}" }],
+            "url": "{{baseUrl}}/notifications"
+          }
+        },
+        {
+          "name": "Mark All Notifications Read",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{providerToken}}" }],
+            "url": "{{baseUrl}}/notifications/read-all"
+          }
+        }
+      ]
+    }
+  ]
+}
